@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <table>
+    <entry key="service">
+      <table>
+        <entry key="name">
+          <string>catalog</string>
+        </entry>
+        <entry key="host">
+          <string>0.0.0.0</string>
+        </entry>
+        <entry key="port">
+          <number>8080.0</number>
+        </entry>
+        <entry key="tls">
+          <string>off</string>
+        </entry>
+      </table>
+    </entry>
+    <entry key="database">
+      <table>
+        <entry key="dsn">
+          <string>postgresql://catalog@localhost:5432/catalog</string>
+        </entry>
+        <entry key="poolSize">
+          <number>8.0</number>
+        </entry>
+        <entry key="retries">
+          <number>+3.0</number>
+        </entry>
+        <entry key="portOffset">
+          <number>-1.0</number>
+        </entry>
+      </table>
+    </entry>
+  </table>
+</configuration>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <table>
+    <entry key="cell">
+      <table>
+        <entry key="tool">
+          <string>gripper</string>
+        </entry>
+        <entry key="safeHeight">
+          <number>+250.0</number>
+        </entry>
+        <entry key="conveyor">
+          <table>
+            <entry key="speed">
+              <number>0.5</number>
+            </entry>
+            <entry key="direction">
+              <number>-1.0</number>
+            </entry>
+          </table>
+        </entry>
+        <entry key="routes">
+          <table>
+            <entry key="pick">
+              <table>
+                <entry key="x">
+                  <number>120.0</number>
+                </entry>
+                <entry key="y">
+                  <number>-45.5</number>
+                </entry>
+                <entry key="z">
+                  <number>80.0</number>
+                </entry>
+              </table>
+            </entry>
+            <entry key="place">
+              <table>
+                <entry key="x">
+                  <number>420.0</number>
+                </entry>
+                <entry key="y">
+                  <number>115.0</number>
+                </entry>
+                <entry key="z">
+                  <number>80.0</number>
+                </entry>
+              </table>
+            </entry>
+          </table>
+        </entry>
+      </table>
+    </entry>
+  </table>
+</configuration>
