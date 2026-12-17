@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import unittest
-import xml.etree.ElementTree as ET
+from xml.etree import ElementTree
 from pathlib import Path
 
 from src.parser import parse
@@ -22,7 +22,7 @@ class ExamplesTest(unittest.TestCase):
         expected = (EXAMPLES / f"{name}.xml").read_text("utf-8")
         document = serialize(translate(parse(source)))
         self.assertEqual(document, expected)
-        root = ET.fromstring(document)
+        root = ElementTree.fromstring(document)
         self.assertEqual(root.tag, "configuration")
 
     def test_web_service_example(self) -> None:

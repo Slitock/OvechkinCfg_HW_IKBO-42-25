@@ -31,15 +31,6 @@ tokens = (
 )
 
 t_ignore = " \t\r"
-t_ARROW = r"=>"
-t_EQ = r"="
-t_REF_OPEN = r"\^\{"
-t_RBRACE = r"\}"
-t_LPAREN = r"\("
-t_RPAREN = r"\)"
-t_COMMA = r","
-t_SEMI = r";"
-t_NUMBER = r"[+-]?\d+\.\d+"
 
 
 def column_of(lexer: lex.Lexer, position: int) -> int:
@@ -54,18 +45,18 @@ def t_newline(token):
     token.lexer.lineno += len(token.value)
 
 
-def t_SINGLE_COMMENT(token):
+def t_single_comment(token):
     r'"[^\n]*'
     return None
 
 
-def t_BLOCK_COMMENT(token):
+def t_block_comment(token):
     r"--\[\[[\s\S]*?\]\]"
     token.lexer.lineno += token.value.count("\n")
     return None
 
 
-def t_OPEN_COMMENT(token):
+def t_open_comment(token):
     r"--\[\["
     raise ConfigError(
         "unterminated block comment",
@@ -74,15 +65,70 @@ def t_OPEN_COMMENT(token):
     )
 
 
-def t_STRING(token):
+def t_string(token):
     r"'[^'\n]*'"
+    token.type = "STRING"
     token.value = token.value[1:-1]
     return token
 
 
-def t_NAME(token):
+def t_number(token):
+    r"[+-]?\d+\.\d+"
+    token.type = "NUMBER"
+    return token
+
+
+def t_name(token):
     r"[a-zA-Z][a-zA-Z0-9]*"
     token.type = RESERVED.get(token.value, "NAME")
+    return token
+
+
+def t_arrow(token):
+    r"=>"
+    token.type = "ARROW"
+    return token
+
+
+def t_eq(token):
+    r"="
+    token.type = "EQ"
+    return token
+
+
+def t_ref_open(token):
+    r"\^\{"
+    token.type = "REF_OPEN"
+    return token
+
+
+def t_rbrace(token):
+    r"\}"
+    token.type = "RBRACE"
+    return token
+
+
+def t_lparen(token):
+    r"\("
+    token.type = "LPAREN"
+    return token
+
+
+def t_rparen(token):
+    r"\)"
+    token.type = "RPAREN"
+    return token
+
+
+def t_comma(token):
+    r","
+    token.type = "COMMA"
+    return token
+
+
+def t_semi(token):
+    r";"
+    token.type = "SEMI"
     return token
 
 

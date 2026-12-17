@@ -3,15 +3,15 @@
 from __future__ import annotations
 
 import unittest
-import xml.etree.ElementTree as ET
+from xml.etree import ElementTree
 
 from src.ast_nodes import Entry, Number, Reference, String, Table
 from src.xml_writer import serialize
 
 
-def parse_xml(document: str) -> ET.Element:
+def parse_xml(document: str) -> ElementTree.Element:
     """Разбирает строку XML и возвращает корневой элемент."""
-    return ET.fromstring(document)
+    return ElementTree.fromstring(document)
 
 
 class XmlWriterTest(unittest.TestCase):
