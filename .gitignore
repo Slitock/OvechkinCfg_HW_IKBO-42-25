@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 parsetab.py
 parser.out
+out.xml
