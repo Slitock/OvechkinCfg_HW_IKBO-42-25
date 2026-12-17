@@ -10,6 +10,7 @@ class ConfigError(Exception):
         line: int | None = None,
         column: int | None = None,
     ) -> None:
+        """Сохраняет сообщение и позицию ошибки."""
         super().__init__(message)
         self.message = message
         self.line = line
